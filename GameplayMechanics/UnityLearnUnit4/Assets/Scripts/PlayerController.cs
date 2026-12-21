@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     private InputSystem_Actions controls;
     private Rigidbody playerRb;
     private GameObject focalPoint;
+    public bool hasPowerup = false;
 
     void Awake()
     {
@@ -28,5 +29,14 @@ public class PlayerController : MonoBehaviour
         float forwardInput = moveInput.y; 
 
         playerRb.AddForce(focalPoint.transform.forward * forwardInput * playerSpeed * Time.deltaTime);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+     if(other.CompareTag("Powerup"))
+        {
+            hasPowerup = true;
+            Destroy(other.gameObject);
+        }
     }
 }
